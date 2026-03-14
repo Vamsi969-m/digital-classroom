@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Notes</title>
+    <style>
+        body { font-family: Arial; background:#f4f6f9; padding:30px; }
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .page-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+        h2 { margin:0; font-size: 1.8rem; color: #1b2735; }
+        .note-card{
+            background:white;
+            padding:20px;
+            margin-bottom:15px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+        .note-card h3{ margin:0; color:#333; }
+        .note-card p{ color:#666; }
+        .btn{
+            padding:8px 15px;
+            background:#667eea;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+        .search-box{
+            margin-bottom:20px;
+            padding:10px;
+            width:300px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-header">
+    <img class="page-logo" src="/uploads/digital-classroom.svg" alt="Digital Classroom" />
+    <h2>Your Uploaded Notes</h2>
+</div>
+
+<input type="text" id="search" class="search-box" placeholder="Search by subject...">
+
+<% if(notes.length === 0){ %>
+    <p>No Notes Uploaded Yet</p>
+<% } %>
+
+<div id="notes-container">
+<% notes.forEach(note => { %>
+    <div class="note-card" data-subject="<%= note.subject.toLowerCase() %>">
+        <h3><%= note.title %></h3>
+        <p><b>Subject:</b> <%= note.subject %></p>
+
+        <a class="btn" href="/uploads/<%= note.file %>" target="_blank">
+            View / Download
+        </a>
+    </div>
+<% }) %>
+</div>
+
+<script>
+const search = document.getElementById("search");
+
+search.addEventListener("keyup", function(){
+    const value = this.value.toLowerCase();
+    const cards = document.querySelectorAll(".note-card");
+
+    cards.forEach(card=>{
+        const subject = card.dataset.subject;
+        card.style.display = subject.includes(value) ? "block" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

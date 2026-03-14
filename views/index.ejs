@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty · Material Manager with Filters</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Inter,system-ui,-apple-system,sans-serif;
+background:#f6f9fc;
+padding:28px;
+display:flex;
+justify-content:center;
+color:#1f2937;
+}
+
+.dashboard{
+max-width:1500px;
+width:100%;
+}
+
+/* HEADER */
+
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:white;
+padding:16px 28px;
+border-radius:16px;
+margin-bottom:26px;
+border:1px solid #e5eaf3;
+box-shadow:0 4px 14px rgba(0,0,0,0.04);
+}
+
+.faculty-badge{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.app-logo{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  object-fit:cover;
+  box-shadow:0 12px 24px rgba(37,99,235,0.15);
+}
+
+.faculty-badge i{
+font-size:20px;
+color:white;
+background:linear-gradient(135deg,#2563eb,#4f46e5);
+padding:10px;
+border-radius:10px;
+}
+
+.faculty-badge h2{
+font-size:20px;
+font-weight:600;
+}
+
+.badge-pill{
+background:#2563eb;
+color:white;
+padding:4px 12px;
+font-size:12px;
+border-radius:20px;
+margin-left:8px;
+}
+
+.action-group{
+display:flex;
+gap:10px;
+}
+
+.btn{
+padding:9px 18px;
+border-radius:10px;
+font-size:14px;
+font-weight:500;
+display:flex;
+align-items:center;
+gap:8px;
+text-decoration:none;
+transition:0.2s;
+}
+
+.btn-primary{
+background:#2563eb;
+color:white;
+}
+
+.btn-primary:hover{
+background:#1e40af;
+}
+
+.btn-outline{
+border:1px solid #dbe3f0;
+background:white;
+color:#334155;
+}
+
+.btn-outline:hover{
+background:#f2f6ff;
+}
+
+/* FILTER BAR */
+
+.filter-sort-bar{
+background:white;
+padding:18px 20px;
+border-radius:14px;
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+gap:20px;
+border:1px solid #e5eaf3;
+margin-bottom:24px;
+}
+
+.filter-group{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.filter-chip{
+padding:7px 16px;
+border-radius:30px;
+background:#f3f6fc;
+font-size:13px;
+display:flex;
+align-items:center;
+gap:6px;
+cursor:pointer;
+border:1px solid #e1e8f4;
+transition:0.15s;
+}
+
+.filter-chip:hover{
+background:#e8efff;
+}
+
+.filter-chip.active{
+background:#2563eb;
+color:white;
+border-color:#2563eb;
+}
+
+.filter-select{
+padding:8px 14px;
+border-radius:10px;
+border:1px solid #dbe3f0;
+background:white;
+font-size:13px;
+cursor:pointer;
+}
+
+.sort-group{
+display:flex;
+align-items:center;
+gap:10px;
+margin-left:auto;
+}
+
+.sort-buttons{
+display:flex;
+background:#f2f6ff;
+padding:3px;
+border-radius:10px;
+}
+
+.sort-btn{
+padding:6px 14px;
+border:none;
+background:none;
+font-size:13px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.sort-btn.active{
+background:#2563eb;
+color:white;
+}
+
+/* STATS */
+
+.stats-mini{
+display:flex;
+gap:16px;
+margin-bottom:24px;
+flex-wrap:wrap;
+}
+
+.stat-mini-card{
+background:white;
+padding:16px 20px;
+border-radius:14px;
+display:flex;
+align-items:center;
+gap:14px;
+border:1px solid #e5eaf3;
+min-width:180px;
+}
+
+.stat-mini-icon{
+width:40px;
+height:40px;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#eff4ff;
+color:#2563eb;
+font-size:18px;
+}
+
+.stat-mini-info h4{
+font-size:20px;
+font-weight:600;
+}
+
+.stat-mini-info p{
+font-size:12px;
+color:#64748b;
+}
+
+/* CARDS */
+
+.cards-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+gap:20px;
+}
+
+.note-card{
+background:white;
+border-radius:16px;
+border:1px solid #e6edf7;
+overflow:hidden;
+transition:0.2s;
+display:flex;
+flex-direction:column;
+}
+
+.note-card:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 25px rgba(0,0,0,0.06);
+border-color:#cbd5e1;
+}
+
+.card-head{
+padding:20px;
+border-bottom:1px solid #f1f5f9;
+}
+
+.card-header-top{
+display:flex;
+align-items:flex-start;
+justify-content:space-between;
+gap:12px;
+margin-bottom:12px;
+}
+
+.card-title-section{
+flex:1;
+}
+
+.card-subject-tag{
+font-size:11px;
+font-weight:600;
+color:#2563eb;
+text-transform:uppercase;
+letter-spacing:0.5px;
+margin-bottom:4px;
+display:inline-block;
+background:#eff4ff;
+padding:3px 8px;
+border-radius:6px;
+}
+
+.card-main-title{
+font-size:16px;
+font-weight:700;
+color:#1f2937;
+line-height:1.4;
+margin:0;
+word-break:break-word;
+}
+
+.card-meta-row{
+display:flex;
+align-items:center;
+gap:16px;
+margin-top:12px;
+padding-top:12px;
+border-top:1px solid #f3f4f6;
+font-size:13px;
+color:#64748b;
+}
+
+.card-meta-item{
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.card-meta-item i{
+color:#2563eb;
+font-size:13px;
+}
+
+.card-uploaded-by{
+font-weight:600;
+color:#1f2937;
+}
+
+.badge{
+font-size:11px;
+padding:3px 8px;
+border-radius:20px;
+font-weight:600;
+}
+
+.badge.assignment{
+background:#fff3d6;
+color:#b45309;
+}
+
+.badge.questions{
+background:#e3f2ff;
+color:#0369a1;
+}
+
+.badge.unit{
+background:#e8ffe6;
+color:#15803d;
+}
+
+.meta-compact{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+font-size:12px;
+color:#64748b;
+margin-top:8px;
+}
+
+.meta-item{
+display:flex;
+align-items:center;
+gap:5px;
+}
+
+.desc-compact{
+padding:12px 18px;
+}
+
+.desc-bubble{
+background:#f8fbff;
+border-radius:10px;
+padding:10px 12px;
+font-size:13px;
+color:#334155;
+border-left:3px solid #2563eb;
+}
+
+.card-foot{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 18px;
+border-top:1px solid #f1f5f9;
+background:#fafcff;
+}
+
+.file-tag{
+font-size:11px;
+background:white;
+border:1px solid #dbe3f0;
+padding:5px 10px;
+border-radius:20px;
+display:flex;
+gap:4px;
+align-items:center;
+}
+
+.action-set{
+display:flex;
+gap:6px;
+}
+
+.icon-btn{
+width:32px;
+height:32px;
+border-radius:8px;
+border:1px solid #dbe3f0;
+background:white;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition:0.15s;
+color:#334155;
+}
+
+.icon-btn:hover{
+background:#eef3ff;
+border-color:#2563eb;
+color:#2563eb;
+}
+
+.delete-btn-small{
+border-color:#ffc9c9;
+color:#dc2626;
+}
+
+.delete-btn-small:hover{
+background:#ffeaea;
+}
+
+.empty-box{
+grid-column:1/-1;
+padding:60px;
+text-align:center;
+background:#f8fbff;
+border-radius:14px;
+border:1px dashed #cbd5e1;
+}
+
+.legend-footer{
+margin-top:40px;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:20px;
+background:white;
+padding:16px;
+border-radius:14px;
+border:1px solid #e5eaf3;
+font-size:13px;
+}
+</style>
+</head>
+<body>
+<div class="dashboard">
+
+  <!-- header -->
+  <div class="top-bar">
+    <div class="faculty-badge">
+      <img class="app-logo" src="/uploads/digital-classroom.svg" alt="Digital Classroom" />
+      <h2>Faculty notes <span class="badge-pill">editor</span></h2>
+    </div>
+    <div class="action-group">
+      <a href="/upload-note" class="btn btn-primary"><i class="fas fa-plus"></i> New</a>
+      <a href="/logout" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </div>
+
+  <!-- ===== SORT AND FILTER SECTION ===== -->
+  <div class="filter-sort-bar">
+    <!-- Search Bar -->
+    <div class="search-box-wrapper" style="flex-grow: 1; max-width: 300px;">
+      <input type="text" 
+             id="searchInput" 
+             class="search-box" 
+             placeholder="Search notes..." 
+             onkeyup="handleSearch()"
+             style="width: 100%; padding: 10px 14px; border: 1px solid #dbe3f0; border-radius: 10px; font-size: 13px;">
+    </div>
+
+    <div class="filter-group">
+      <!-- Subject filter dropdown -->
+      <select class="filter-select" id="subjectFilter" onchange="applyFilters()">
+        <option value="all"> All subjects</option>
+        <% 
+          // Safely handle notes array
+          const notesArray = typeof notes !== 'undefined' ? notes : [];
+          const subjects = [...new Set(notesArray.map(n => n.subject))];
+          const selectedSubject = currentSubject || 'all';
+          
+          subjects.forEach(subj => { 
+        %>
+          <option value="<%= subj %>" <%= selectedSubject === subj ? 'selected' : '' %>><%= subj %></option>
+        <% }); %>
+      </select>
+
+      <!-- Type/Category filters (assignments, questions, units) -->
+      <% 
+        const selectedType = currentType || 'all';
+        const selectedUnit = currentUnit || 'all';
+      %>
+      <span class="filter-chip <%= selectedType === 'assignment' ? 'active' : '' %>" onclick="toggleType('assignment')">
+        <i class="fas fa-clipboard-list"></i> Assignments
+      </span>
+      <span class="filter-chip <%= selectedType === 'questions' ? 'active' : '' %>" onclick="toggleType('questions')">
+        <i class="fas fa-question-circle"></i> Questions
+      </span>
+      <span class="filter-chip <%= selectedType === 'unit' ? 'active' : '' %>" onclick="toggleType('unit')">
+        <i class="fas fa-layer-group"></i> Units
+      </span>
+      
+      <!-- Unit specific filter (shows when unit filter active) -->
+      <% if (selectedType === 'unit') { %>
+        <select class="filter-select" id="unitFilter" onchange="applyFilters()">
+          <option value="all">All units</option>
+          <% 
+            const units = [1,2,3,4,5];
+            units.forEach(u => { 
+          %>
+            <option value="unit<%= u %>" <%= selectedUnit === `unit${u}` ? 'selected' : '' %>>Unit <%= u %></option>
+          <% }); %>
+        </select>
+      <% } %>
+    </div>
+
+    <div class="sort-group">
+      <span class="sort-label"><i class="fas fa-arrow-up-wide-short"></i> Sort by:</span>
+      <div class="sort-buttons">
+        <% 
+          const selectedSort = currentSort || 'date';
+          const selectedOrder = currentOrder || 'desc';
+        %>
+        <button class="sort-btn <%= selectedSort === 'date' ? 'active' : '' %>" onclick="setSort('date')">Date</button>
+        <button class="sort-btn <%= selectedSort === 'subject' ? 'active' : '' %>" onclick="setSort('subject')">Subject</button>
+        <button class="sort-btn <%= selectedSort === 'title' ? 'active' : '' %>" onclick="setSort('title')">Title</button>
+      </div>
+      <button class="sort-btn <%= selectedOrder === 'asc' ? 'active' : '' %>" onclick="toggleOrder()" style="background:transparent; padding:6px 12px;">
+        <i class="fas fa-arrow-<%= selectedOrder === 'asc' ? 'up' : 'down' %>"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- mini stats -->
+  <div class="stats-mini">
+    <div class="stat-mini-card">
+      <div class="stat-mini-icon"><i class="fas fa-layer-group"></i></div>
+      <div class="stat-mini-info">
+        <h4><%= notesArray.length %></h4>
+        <p>Total materials</p>
+      </div>
+    </div>
+    <div class="stat-mini-card">
+      <div class="stat-mini-icon"><i class="fas fa-clipboard-list"></i></div>
+      <div class="stat-mini-info">
+        <h4><%= notesArray.filter(n => n.type === 'assignment').length %></h4>
+        <p>Assignments</p>
+      </div>
+    </div>
+    <div class="stat-mini-card">
+      <div class="stat-mini-icon"><i class="fas fa-question-circle"></i></div>
+      <div class="stat-mini-info">
+        <h4><%= notesArray.filter(n => n.type === 'questions').length %></h4>
+        <p>Questions</p>
+      </div>
+    </div>
+    <div class="stat-mini-card">
+      <div class="stat-mini-icon"><i class="fas fa-layer-group"></i></div>
+      <div class="stat-mini-info">
+        <h4><%= notesArray.filter(n => n.type === 'unit').length %></h4>
+        <p>Units</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- results count -->
+  <% 
+    // Safely handle filteredNotes
+    let filteredNotes = notesArray;
+  %>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <div class="results-count">
+      <i class="fas fa-filter"></i> Showing <span id="resultCount"><%= filteredNotes.length %></span> of <%= notesArray.length %> notes
+    </div>
+    <button class="btn btn-outline" style="padding:4px 16px;" onclick="clearFilters()">
+      <i class="fas fa-times"></i> Clear filters
+    </button>
+  </div>
+
+  <!-- COMPACT CARD GRID with filtered notes -->
+  <div class="cards-grid" id="notesGrid">
+    <% if (filteredNotes.length === 0) { %>
+      <div class="empty-box">
+        <i class="fas fa-search" style="font-size: 3rem; opacity:0.5; margin-bottom:12px;"></i>
+        <h4 style="font-size:1.5rem;">No matching notes</h4>
+        <p style="margin-top:6px;">Try adjusting your filters or <a href="/upload-note" style="color:#1a5cff;">upload new</a></p>
+      </div>
+    <% } %>
+
+    <% filteredNotes.forEach(note => { %>
+      <div class="note-card" data-subject="<%= note.subject %>" data-type="<%= note.type || 'general' %>" data-unit="<%= note.unit || '' %>">
+        <div class="card-head">
+          <div class="card-header-top">
+            <div class="card-title-section">
+              <div class="card-subject-tag"><%= note.subject %></div>
+              <h3 class="card-main-title" title="<%= note.title %>"><%= note.title %></h3>
+            </div>
+            <div class="type-badge" style="flex-shrink:0;">
+              <% if (note.type === 'assignment') { %>
+                <span class="badge assignment"><i class="fas fa-clipboard-list"></i> Assignment</span>
+              <% } else if (note.type === 'questions') { %>
+                <span class="badge questions"><i class="fas fa-question-circle"></i> Q&A</span>
+              <% } else if (note.type === 'unit') { %>
+                <span class="badge unit"><i class="fas fa-layer-group"></i> Unit <%= note.unit %></span>
+              <% } %>
+            </div>
+          </div>
+          <div class="card-meta-row">
+            <span class="card-meta-item">
+              <i class="fas fa-user"></i>
+              <span class="card-uploaded-by"><%= (note.uploadedBy && note.uploadedBy.name) ? note.uploadedBy.name : 'Unknown' %></span>
+            </span>
+            <span class="card-meta-item">
+              <i class="fas fa-calendar-alt"></i>
+              <%= note.createdAt.toLocaleDateString('en-US', {month:'short', day:'numeric', year:'2-digit'}) %>
+            </span>
+            <% if (note.unit) { %>
+              <span class="card-meta-item">
+                <i class="fas fa-layer-group"></i>
+                <%= note.unit %>
+              </span>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="desc-compact">
+          <% if (note.description && note.description.trim() !== '') { %>
+            <div class="desc-bubble" title="<%= note.description %>">
+              <i class="fas fa-quote-left" style="font-size:0.7rem; opacity:0.5; margin-right:4px;"></i>
+              <%= note.description %>
+            </div>
+          <% } else { %>
+            <div class="desc-bubble desc-empty">
+              <i class="fas fa-italic"></i> No description
+            </div>
+          <% } %>
+        </div>
+
+        <div class="card-foot">
+          <div class="file-tag" title="<%= note.file %>">
+            <i class="fas fa-paperclip"></i> <%= note.file.length > 15 ? note.file.substring(0,12)+'…' : note.file %>
+          </div>
+
+          <div class="action-set">
+            <a href="/uploads/<%= note.file %>" target="_blank" class="icon-btn" title="Preview">
+              <i class="fas fa-eye"></i>
+            </a>
+            <a href="/uploads/<%= note.file %>" download class="icon-btn" title="Download">
+              <i class="fas fa-download"></i>
+            </a>
+            <form action="/delete-note/<%= note.id %>" method="POST" class="delete-form" onsubmit="return confirm('Delete this note permanently?');">
+              <button type="submit" class="icon-btn delete-btn-small" title="Delete">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <div style="height:3px; background:linear-gradient(90deg, #1a5cff 40%, #cddff5);"></div>
+      </div>
+    <% }) %>
+  </div>
+
+  <!-- legend -->
+  <div class="legend-footer">
+    <span class="legend-item"><i class="fas fa-eye" style="color:#1a5cff;"></i> Preview</span>
+    <span class="legend-item"><i class="fas fa-download" style="color:#1a5cff;"></i> Download</span>
+    <span class="legend-item"><i class="fas fa-trash-alt" style="color:#c43e32;"></i> Delete</span>
+    <span class="legend-item"><i class="fas fa-clipboard-list"></i> Assignment</span>
+    <span class="legend-item"><i class="fas fa-question-circle"></i> Questions</span>
+    <span class="legend-item"><i class="fas fa-layer-group"></i> Units</span>
+  </div>
+</div>
+
+<!-- JavaScript for filter/sort functionality -->
+<script>
+  // State management with safe defaults
+  let currentFilters = {
+    subject: '<%= selectedSubject %>',
+    type: '<%= selectedType %>',
+    unit: '<%= selectedUnit %>',
+    sort: '<%= selectedSort %>',
+    order: '<%= selectedOrder %>',
+    search: ''
+  };
+
+  // Store original notes for client-side filtering
+  let allNotes = [];
+
+  // Debounce timer
+  let searchTimeout;
+
+  // Get search parameter from URL if it exists
+  function getSearchParam() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('search') || '';
+  }
+
+  // Initialize with all notes from the page
+  function initializeNotes() {
+    const cards = document.querySelectorAll('.note-card');
+    allNotes = Array.from(cards).map(card => ({
+      element: card,
+      subject: card.getAttribute('data-subject') || '',
+      type: card.getAttribute('data-type') || '',
+      unit: card.getAttribute('data-unit') || '',
+      title: card.querySelector('.card-main-title')?.textContent || '',
+      description: card.querySelector('.desc-bubble')?.textContent || ''
+    }));
+  }
+
+  // Filter notes in real-time
+  function filterNotesRealTime() {
+    const searchTerm = currentFilters.search.toLowerCase();
+    const subject = currentFilters.subject;
+    const type = currentFilters.type;
+    const unit = currentFilters.unit;
+    
+    let visibleCount = 0;
+
+    allNotes.forEach(note => {
+      let shouldShow = true;
+
+      // Search filter
+      if (searchTerm) {
+        const matchesSearch = note.title.toLowerCase().includes(searchTerm) ||
+                              note.subject.toLowerCase().includes(searchTerm) ||
+                              note.unit.toLowerCase().includes(searchTerm) ||
+                              note.description.toLowerCase().includes(searchTerm);
+        shouldShow = shouldShow && matchesSearch;
+      }
+
+      // Subject filter
+      if (subject !== 'all') {
+        shouldShow = shouldShow && note.subject === subject;
+      }
+
+      // Type filter
+      if (type !== 'all') {
+        shouldShow = shouldShow && note.type === type;
+      }
+
+      // Unit filter
+      if (unit !== 'all') {
+        shouldShow = shouldShow && note.unit === unit;
+      }
+
+      // Show or hide note
+      note.element.style.display = shouldShow ? 'flex' : 'none';
+      if (shouldShow) visibleCount++;
+    });
+
+    // Update result count
+    const resultCount = document.getElementById('resultCount');
+    if (resultCount) {
+      resultCount.textContent = visibleCount;
+    }
+
+    // Show empty state if no results
+    const emptyBox = document.querySelector('.empty-box');
+    if (emptyBox) {
+      emptyBox.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+  }
+
+  // Initialize search input with existing search term
+  window.addEventListener('DOMContentLoaded', function() {
+    initializeNotes();
+    const searchTerm = getSearchParam();
+    if (searchTerm) {
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.value = decodeURIComponent(searchTerm);
+        currentFilters.search = decodeURIComponent(searchTerm);
+        filterNotesRealTime();
+      }
+    }
+  });
+
+  // Handle search input with debounce
+  function handleSearch() {
+    clearTimeout(searchTimeout);
+    const searchValue = document.getElementById('searchInput').value;
+    currentFilters.search = searchValue;
+    
+    searchTimeout = setTimeout(() => {
+      filterNotesRealTime();
+    }, 300); // 300ms debounce
+  }
+
+  // Apply filters with server-side update for complex scenarios
+  function applyFilters() {
+    // Update subject filter
+    const subjectSelect = document.getElementById('subjectFilter');
+    if (subjectSelect) {
+      currentFilters.subject = subjectSelect.value;
+    }
+    
+    // Update unit filter if exists
+    const unitFilter = document.getElementById('unitFilter');
+    if (unitFilter) {
+      currentFilters.unit = unitFilter.value;
+    }
+    
+    // Use client-side filtering first
+    filterNotesRealTime();
+  }
+
+  function toggleType(type) {
+    if (currentFilters.type === type) {
+      currentFilters.type = 'all';
+    } else {
+      currentFilters.type = type;
+    }
+    filterNotesRealTime();
+  }
+
+  function setSort(sortBy) {
+    currentFilters.sort = sortBy;
+    applyFilters();
+  }
+
+  function toggleOrder() {
+    currentFilters.order = currentFilters.order === 'asc' ? 'desc' : 'asc';
+    applyFilters();
+  }
+
+  function clearFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('subjectFilter').value = 'all';
+    const unitFilter = document.getElementById('unitFilter');
+    if (unitFilter) unitFilter.value = 'all';
+    
+    currentFilters = {
+      subject: 'all',
+      type: 'all',
+      unit: 'all',
+      sort: 'date',
+      order: 'desc',
+      search: ''
+    };
+    
+    filterNotesRealTime();
+  }
+</script>
+
+</body>
+</html>
